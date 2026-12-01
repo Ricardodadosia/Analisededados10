@@ -4,7 +4,7 @@ print("===== CAIXA ELETRÔNICO =====")
 print(f"Saldo disponível: R$ {saldo:.2f}")
 
 try:
-    saque = float(input("Digite o valor que deseja sacar: R$ ").replace(",", "."))
+    saque = float(input("Digite o valor que deseja sacar: R$ "))
 
     if saque < 10:
         print("ERRO: O saque mínimo é de R$ 10,00.")
