@@ -1,26 +1,26 @@
-print('\nPrograma caixa eletronico')
-print(40 * '-')
+saldo = 1000.00
 
-saldo_inicial = 1000.0
-saldo_final = saldo_inicial
+print("===== CAIXA ELETRÔNICO =====")
+print(f"Saldo disponível: R$ {saldo:.2f}")
 
 try:
-    saque = float(input('Informe o valor do saque: '))
+    saque = float(input("Digite o valor que deseja sacar: R$ ").replace(",", "."))
 
-    if saque <= 0:
-        print('Erro!! Informe um valor maior que zero.')
-    elif saque > saldo_inicial:
-        print('Erro!! Saldo insuficiente para este saque.')
+    if saque < 10:
+        print("ERRO: O saque mínimo é de R$ 10,00.")
+
+    elif saque > saldo:
+        print("ERRO: Saldo insuficiente.")
+
     else:
-        saldo_final = saldo_inicial - saque
+        saldo = saldo - saque
+
+        print("Saque realizado com sucesso!")
+        print(f"Valor sacado: R$ {saque:.2f}")
+        print(f"Saldo restante: R$ {saldo:.2f}")
 
 except ValueError:
-    print('Erro!! Informe apenas números...')
-
-else:
-    print(f'Valor final: {saldo_final:.2f}')
+    print("ERRO: Digite um valor numérico válido.")
 
 finally:
-    print('Operação encerrada.')
-
-print('\nPrograma encerrado')
+    print("Operação encerrada.")
